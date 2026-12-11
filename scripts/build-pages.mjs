@@ -24,6 +24,8 @@ const extra = `
 .chan-back { display: inline-flex; align-items: center; gap: 6px; color: var(--chan-cyan); text-decoration: none; font-size: 14px; font-weight: 600; }
 .chan-back:hover { text-decoration: underline; }
 .chan-lead { margin: 0; font-size: 16px; line-height: 1.85; color: var(--ds-ink-2); max-width: 62ch; }
+.chan-lead a, .chan-foot a { color: var(--chan-cyan); text-decoration: none; }
+.chan-lead a:hover, .chan-foot a:hover { text-decoration: underline; }
 `;
 
 const vdir = path.join(ROOT, 'v');
