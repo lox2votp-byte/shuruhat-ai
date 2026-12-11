@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lox2votp-byte.github.io/shuruhat-ai/sitemap.xml

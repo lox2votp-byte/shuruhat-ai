@@ -158,7 +158,7 @@ export function App() {
                 </h2>
                 <ul className="chan-grid">
                     {videos.map((video) => (
-                        <li key={video.id}>
+                        <li key={video.id} id={`video-${video.id}`}>
                             <a
                                 className="chan-video"
                                 href={`https://www.youtube.com/shorts/${video.id}`}

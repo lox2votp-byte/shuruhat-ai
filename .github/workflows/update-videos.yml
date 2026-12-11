@@ -23,41 +23,32 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: '22'
           cache: npm
           cache-dependency-path: site-source/package-lock.json
 
-      - name: Add any video that is not on the page yet
-        run: node scripts/update-videos.mjs
-
-      - name: Did the page change?
-        id: diff
-        run: |
-          if git diff --quiet -- site-source/src/App.tsx; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Install build dependencies
-        if: steps.diff.outputs.changed == 'true'
         working-directory: site-source
         run: npm ci
 
+      - name: Add any video that is not on the page yet, and refresh the SEO head
+        run: node scripts/update-videos.mjs
+
       - name: Rebuild the page
-        if: steps.diff.outputs.changed == 'true'
         working-directory: site-source
         run: npm run build
 
-      - name: Publish the built page at the repository root
-        if: steps.diff.outputs.changed == 'true'
-        run: cp site-source/dist/index.html index.html
+      - name: Publish the page, one page per video, the sitemap and robots.txt
+        run: node scripts/build-pages.mjs
 
-      - name: Commit and push
-        if: steps.diff.outputs.changed == 'true'
+      - name: Commit and push if anything changed
         run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "nothing changed"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html site-source/src/App.tsx site-source/src/photos
-          git commit -m "Add new videos from the channel feed"
+          git add -A
+          git commit -m "Update the site from the channel feed"
           git push
