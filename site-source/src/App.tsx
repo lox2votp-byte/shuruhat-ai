@@ -9,6 +9,7 @@ import thumb3 from './photos/thumb-3.jpg';
 import thumb4 from './photos/thumb-4.jpg';
 import thumb5 from './photos/thumb-5.jpg';
 import thumb6 from './photos/thumb-6.jpg';
+import thumb7 from './photos/thumb-7.jpg';
 
 type Channel = {
     key: 'youtube' | 'tiktok' | 'telegram';
@@ -32,6 +33,13 @@ type Video = {
 };
 
 const videos: Video[] = [
+    {
+        id: 'JITjdTiTNZU',
+        title: 'قبل أن تنشر الفيديو… أين سيغادر المشاهد؟',
+        duration: '1:00',
+        date: '11 دجنبر 2026',
+        thumb: thumb7,
+    },
     {
         id: 'omT5Nd9Og80',
         title: 'كلود: مهمة كاملة من ملف PDF إلى عرض وExcel خطوة بخطوة',
@@ -159,7 +167,7 @@ export function App() {
                             >
                                 <span className="chan-thumb">
                                     <img src={video.thumb} alt="" loading="lazy" />
-                                    <bdi className="chan-dur" dir="ltr">{video.duration}</bdi>
+                                    {video.duration ? <bdi className="chan-dur" dir="ltr">{video.duration}</bdi> : null}
                                 </span>
                                 <span className="chan-vtitle">{video.title}</span>
                                 <span className="chan-vdate">{video.date}</span>
